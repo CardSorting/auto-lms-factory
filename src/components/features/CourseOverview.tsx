@@ -9,6 +9,11 @@ interface CourseOverviewProps {
     onStartLesson: (id: string) => void;
 }
 
+const cleanText = (text?: string) => {
+    if (!text) return "";
+    return text.replace(/[*_#`]/g, '').trim();
+};
+
 export const CourseOverview: React.FC<CourseOverviewProps> = ({ course, onStartLesson }) => {
     const totalLessons = course.modules.reduce((acc, m) => acc + m.lessons.length, 0);
     const completedLessons = course.modules.reduce((acc, m) => acc + m.lessons.filter(l => l.completed).length, 0);
@@ -39,8 +44,8 @@ export const CourseOverview: React.FC<CourseOverviewProps> = ({ course, onStartL
                             {course.title}
                         </h1>
 
-                        <p className="text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                            {course.description}
+                        <p className="text-xl text-slate-300/90 leading-loose font-light tracking-wide max-w-3xl mx-auto lg:mx-0 drop-shadow-sm">
+                            {cleanText(course.description)}
                         </p>
 
                         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8 text-sm text-slate-400">
@@ -106,7 +111,7 @@ export const CourseOverview: React.FC<CourseOverviewProps> = ({ course, onStartL
                             </div>
                             What you'll learn
                         </h2>
-                        <div className="grid sm:grid-cols-2 gap-6 bg-slate-900/30 border border-white/5 rounded-[32px] p-8 md:p-10">
+                        <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6 bg-white/5 border border-white/10 rounded-[32px] p-8 md:p-10 shadow-2xl backdrop-blur-[2px]">
                             {(course.learningOutcomes || [
                                 "Master the core architectural patterns",
                                 "Apply theoretical knowledge to practical labs",
@@ -115,9 +120,9 @@ export const CourseOverview: React.FC<CourseOverviewProps> = ({ course, onStartL
                                 "Analyze complex data structures",
                                 "Lead AI-driven transformation"
                             ]).map((item, idx) => (
-                                <div key={idx} className="flex gap-4 text-slate-300">
-                                    <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                                    <span className="text-sm leading-relaxed">{item}</span>
+                                <div key={idx} className="flex gap-4 text-slate-300 p-2 rounded-xl hover:bg-white/5 transition-colors duration-300 items-start group/outcome">
+                                    <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0 mt-1 group-hover/outcome:text-emerald-400 transition-colors" />
+                                    <span className="text-lg font-medium leading-relaxed opacity-90">{cleanText(item)}</span>
                                 </div>
                             ))}
                         </div>
@@ -146,8 +151,8 @@ export const CourseOverview: React.FC<CourseOverviewProps> = ({ course, onStartL
                                                 <span className="text-[10px] font-black text-brand-500/50 uppercase tracking-[0.2em]">Module {mIdx + 1}</span>
                                                 <h4 className="text-xl font-bold text-white">{module.title}</h4>
                                             </div>
-                                            <p className="text-sm text-slate-500 leading-relaxed max-w-xl">
-                                                {module.description}
+                                            <p className="text-slate-400 leading-relaxed max-w-xl text-base">
+                                                {cleanText(module.description)}
                                             </p>
                                         </div>
                                         <div className="w-10 h-10 rounded-full border border-white/5 flex items-center justify-center group-hover:rotate-180 transition-transform duration-500">
@@ -195,8 +200,10 @@ export const CourseOverview: React.FC<CourseOverviewProps> = ({ course, onStartL
                                     <h3 className="text-2xl font-bold text-white">{course.instructor?.name || 'AI Knowledge Architect'}</h3>
                                     <p className="text-brand-400 text-sm font-medium">Global Learning Facilitator</p>
                                 </div>
-                                <p className="text-slate-400 leading-relaxed text-sm italic">
-                                    "{course.instructor?.bio || "Dedicated to providing high-quality, AI-driven educational experiences that empower learners everywhere to master complex topics in record time."}"
+                                <p className="text-slate-300 leading-relaxed text-base italic font-medium opacity-80 relative">
+                                    <span className="text-4xl text-brand-500/20 absolute -top-4 -left-2">"</span>
+                                    {cleanText(course.instructor?.bio) || "Dedicated to providing high-quality, AI-driven educational experiences that empower learners everywhere to master complex topics in record time."}
+                                    <span className="text-4xl text-brand-500/20 absolute -bottom-8 -right-0">"</span>
                                 </p>
                                 <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
                                     <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase">
@@ -277,7 +284,7 @@ export const CourseOverview: React.FC<CourseOverviewProps> = ({ course, onStartL
                                 {(course.prerequisites || ["No prior knowledge required", "Passion for learning", "A computer with internet access"]).map((p, i) => (
                                     <li key={i} className="flex gap-3 text-xs text-slate-400 leading-relaxed">
                                         <div className="w-1.5 h-1.5 rounded-full bg-slate-700 mt-1.5 shrink-0" />
-                                        {p}
+                                        {cleanText(p)}
                                     </li>
                                 ))}
                             </ul>

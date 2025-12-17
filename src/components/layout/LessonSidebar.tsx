@@ -12,7 +12,7 @@ interface SidebarProps {
     onBackToDashboard: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({
+export const LessonSidebar: React.FC<SidebarProps> = ({
     course,
     activeLessonId,
     onSelectLesson,

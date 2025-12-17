@@ -1,11 +1,14 @@
 import { GoogleGenAI, Modality } from "@google/genai";
 import type { CourseOutlineData, LessonContentData } from "../types";
 
-let client: GoogleGenAI | null = null;
+const apiKey = import.meta.env.VITE_GOOGLE_AI_API_KEY;
+
+let client: GoogleGenAI | null = apiKey ? new GoogleGenAI({ apiKey }) : null;
 
 export const setApiKey = (key: string) => {
   client = new GoogleGenAI({ apiKey: key });
 };
+
 
 
 
@@ -16,7 +19,9 @@ export const generateCourseOutline = async (topic: string, audience: string): Pr
   Create a complete course outline for the topic: "${topic}"
   Target Audience: "${audience}"
 
-  Return ONLY valid JSON with this structure:
+  Return ONLY valid JSON with this structure.
+  IMPORTANT: All string values (descriptions, titles, outcomes, bio) must be PLAIN TEXT. Do NOT use Markdown formatting (no **, *, #, etc.).
+
   {
     "title": "Course Title",
     "category": "Category",
@@ -90,7 +95,7 @@ export const generateSpeech = async (text: string, voiceName: string = "Puck"): 
   if (!client) throw new Error("API Key not set");
 
   const response = await client.models.generateContent({
-    model: "gemini-3-flash-preview",
+    model: "gemini-2.5-pro-preview-tts",
     contents: [{ parts: [{ text: text }] }],
     config: {
       responseModalities: [Modality.AUDIO],
@@ -115,7 +120,7 @@ export const generateExplainerImage = async (topic: string, contentSummary: stri
   Style: Anime-style educational infographic, vibrant colors, clean layout.`;
 
   const response = await client.models.generateContent({
-    model: "gemini-3-flash-preview",
+    model: "gemini-3-pro-image-preview",
     contents: [{ parts: [{ text: prompt }] }],
     config: {
       responseModalities: ["IMAGE" as Modality],
