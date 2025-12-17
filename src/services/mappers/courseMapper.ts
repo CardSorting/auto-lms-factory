@@ -1,6 +1,6 @@
-import type { Course, CourseOutlineData } from '../../types';
+import type { Course, CourseOutlineData, VisualAesthetic } from '../../types';
 
-export const mapOutlineToCourse = (data: CourseOutlineData, audience: string): Course => {
+export const mapOutlineToCourse = (data: CourseOutlineData, audience: string, aesthetic: VisualAesthetic): Course => {
     return {
         id: crypto.randomUUID(),
         title: data.title,
@@ -16,6 +16,7 @@ export const mapOutlineToCourse = (data: CourseOutlineData, audience: string): C
         },
         thumbnailEmoji: data.thumbnailEmoji,
         accentColor: '#0ea5e9',
+        visualAesthetic: aesthetic,
         createdAt: Date.now(),
         modules: data.modules.map((m, mIdx) => ({
             id: `mod-${mIdx}`,

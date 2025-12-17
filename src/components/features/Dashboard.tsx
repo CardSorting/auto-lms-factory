@@ -10,7 +10,7 @@ import { Hero } from './Hero';
 import { Navbar } from '../layout/Navbar';
 
 interface DashboardProps {
-    onGenerate: (topic: string, audience: string) => Promise<void>;
+    onGenerate: (topic: string, audience: string, aesthetic: any) => Promise<void>;
     isGenerating: boolean;
     courses: Course[];
     stats: UserStats;
@@ -28,6 +28,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 }) => {
     const [topic, setTopic] = useState('');
     const [audience, setAudience] = useState('');
+    const [aesthetic, setAesthetic] = useState<'general' | 'elementary' | 'professional' | 'academic'>('general');
     const [showCreate, setShowCreate] = useState(false);
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -41,10 +42,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!topic || !audience) return;
-        await onGenerate(topic, audience);
+        await onGenerate(topic, audience, aesthetic);
         setShowCreate(false);
         setTopic('');
         setAudience('');
+        setAesthetic('general');
     };
 
     const inProgressCourses = courses.filter(c => {
@@ -149,6 +151,40 @@ export const Dashboard: React.FC<DashboardProps> = ({
                                                     onChange={(e) => setAudience(e.target.value)}
                                                     className="bg-slate-950/50 border-slate-800 h-16 text-xl rounded-2xl focus:border-brand-500/50"
                                                 />
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-6">
+                                            <label className="text-xs font-bold text-slate-500 uppercase tracking-widest px-1 flex items-center gap-2">
+                                                <Sparkles className="w-3 h-3 text-brand-400" />
+                                                Visual Aesthetic & Pedagogical Style
+                                            </label>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                                {[
+                                                    { id: 'general', label: 'General', icon: Brain, desc: 'High-impact infographics' },
+                                                    { id: 'elementary', label: 'Elementary', icon: Sparkles, desc: 'Kawaii, kid-safe, simple' },
+                                                    { id: 'professional', label: 'Professional', icon: Zap, desc: 'Corporate Moe, sharp data' },
+                                                    { id: 'academic', label: 'Academic', icon: GraduationCap, desc: 'Intellectual Moe, rigorous' }
+                                                ].map((style) => {
+                                                    const Icon = style.icon;
+                                                    return (
+                                                        <button
+                                                            key={style.id}
+                                                            type="button"
+                                                            onClick={() => setAesthetic(style.id as any)}
+                                                            className={`flex flex-col items-start p-4 rounded-2xl border transition-all text-left group ${aesthetic === style.id
+                                                                ? 'bg-brand-500/10 border-brand-500/50 ring-1 ring-brand-500/50'
+                                                                : 'bg-slate-900/50 border-white/5 hover:border-white/20'
+                                                                }`}
+                                                        >
+                                                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center mb-3 transition-colors ${aesthetic === style.id ? 'bg-brand-500 text-white' : 'bg-white/5 text-slate-500 group-hover:text-slate-300'}`}>
+                                                                <Icon className="w-4 h-4" />
+                                                            </div>
+                                                            <div className="font-bold text-sm text-white mb-1">{style.label}</div>
+                                                            <div className="text-[10px] text-slate-500 leading-tight">{style.desc}</div>
+                                                        </button>
+                                                    )
+                                                })}
                                             </div>
                                         </div>
 

@@ -37,11 +37,11 @@ export const useCourseManager = () => {
         courseRef.current = course;
     }, [course]);
 
-    const generateOutline = useCallback(async (topic: string, audience: string) => {
+    const generateOutline = useCallback(async (topic: string, audience: string, aesthetic: any = 'general') => {
         setIsGeneratingOutline(true);
         try {
-            const data = await generateCourseOutline(topic, audience);
-            const newCourse = mapOutlineToCourse(data, audience);
+            const data = await generateCourseOutline(topic, audience, aesthetic);
+            const newCourse = mapOutlineToCourse(data, audience, aesthetic);
             setCourses(prev => [...prev, newCourse]);
             setActiveCourseId(newCourse.id);
         } catch (e) {
@@ -59,9 +59,10 @@ export const useCourseManager = () => {
 
             const module = currentCourse.modules[modIdx];
             const lesson = module.lessons[lesIdx];
+            const aesthetic = currentCourse.visualAesthetic || 'general';
 
             // 1. Content
-            const contentData = await generateLessonContent(currentCourse.title, module.title, lesson.title);
+            const contentData = await generateLessonContent(currentCourse.title, module.title, lesson.title, aesthetic);
 
             // 2. Audio
             let audioUrl = undefined;
@@ -75,7 +76,7 @@ export const useCourseManager = () => {
             // 3. Visual
             let visualUrl = undefined;
             try {
-                visualUrl = await generateExplainerImage(lesson.title, contentData.content);
+                visualUrl = await generateExplainerImage(lesson.title, contentData.content, aesthetic);
             } catch (e) {
                 console.error("Visual failed", e);
             }

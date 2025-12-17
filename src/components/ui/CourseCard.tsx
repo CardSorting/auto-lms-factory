@@ -27,10 +27,15 @@ export const CourseCard: React.FC<CourseCardProps> = ({ course, onClick, onDelet
                 </div>
 
                 {/* Category Badge */}
-                <div className="absolute top-3 left-3 z-20">
+                <div className="absolute top-3 left-3 z-20 flex gap-2">
                     <span className="px-2 py-0.5 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 text-[10px] font-bold text-slate-300 uppercase tracking-widest">
                         {course.category}
                     </span>
+                    {course.visualAesthetic && course.visualAesthetic !== 'general' && (
+                        <span className="px-2 py-0.5 rounded-lg bg-brand-500/20 backdrop-blur-md border border-brand-500/30 text-[10px] font-bold text-brand-300 uppercase tracking-widest">
+                            {course.visualAesthetic}
+                        </span>
+                    )}
                 </div>
 
                 {/* Progress Overlay */}

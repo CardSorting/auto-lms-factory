@@ -1,5 +1,12 @@
 import { GoogleGenAI, Modality } from "@google/genai";
-import type { CourseOutlineData, LessonContentData } from "../types";
+import type { CourseOutlineData, LessonContentData, VisualAesthetic } from "../types";
+import {
+  NEKOMIMI_GENERAL_PROMPT,
+  NEKOMIMI_ELEMENTARY_PROMPT,
+  NEKOMIMI_PROFESSIONAL_PROMPT,
+  NEKOMIMI_ACADEMIC_PROMPT,
+  NEKOMIMI_SCHOOL_SAFE_PROMPT
+} from "../types";
 
 const apiKey = import.meta.env.VITE_GOOGLE_AI_API_KEY;
 
@@ -9,15 +16,26 @@ export const setApiKey = (key: string) => {
   client = new GoogleGenAI({ apiKey: key });
 };
 
+const getPromptForAesthetic = (aesthetic: VisualAesthetic): string => {
+  switch (aesthetic) {
+    case 'elementary': return NEKOMIMI_ELEMENTARY_PROMPT;
+    case 'professional': return NEKOMIMI_PROFESSIONAL_PROMPT;
+    case 'academic': return NEKOMIMI_ACADEMIC_PROMPT;
+    default: return NEKOMIMI_GENERAL_PROMPT;
+  }
+};
 
-
-
-export const generateCourseOutline = async (topic: string, audience: string): Promise<CourseOutlineData> => {
+export const generateCourseOutline = async (topic: string, audience: string, aesthetic: VisualAesthetic = 'general'): Promise<CourseOutlineData> => {
   if (!client) throw new Error("API Key not set");
+
+  const styleGuide = getPromptForAesthetic(aesthetic);
 
   const prompt = `You are an expert curriculum designer.
   Create a complete course outline for the topic: "${topic}"
   Target Audience: "${audience}"
+  
+  VISUAL STYLE GUIDE FOR CONTENT:
+  ${styleGuide}
 
   Return ONLY valid JSON with this structure.
   IMPORTANT: All string values (descriptions, titles, outcomes, bio) must be PLAIN TEXT. Do NOT use Markdown formatting (no **, *, #, etc.).
@@ -25,7 +43,7 @@ export const generateCourseOutline = async (topic: string, audience: string): Pr
   {
     "title": "Course Title",
     "category": "Category",
-    "description": "Brief description",
+    "description": "Brief description emphasizing the ${aesthetic} tone",
     "thumbnailEmoji": "🎓",
     "learningOutcomes": ["Outcome 1", "Outcome 2", "Outcome 3"],
     "prerequisites": ["Prereq 1", "Prereq 2"],
@@ -58,17 +76,17 @@ export const generateCourseOutline = async (topic: string, audience: string): Pr
   return JSON.parse(text);
 };
 
-
-
-export const generateLessonContent = async (courseTitle: string, moduleTitle: string, lessonTitle: string): Promise<LessonContentData> => {
+export const generateLessonContent = async (courseTitle: string, moduleTitle: string, lessonTitle: string, aesthetic: VisualAesthetic = 'general'): Promise<LessonContentData> => {
   if (!client) throw new Error("API Key not set");
 
   const prompt = `Write a comprehensive lesson for the course "${courseTitle}".
    Module: "${moduleTitle}"
    Lesson: "${lessonTitle}"
+   Aesthetic Style: ${aesthetic}
 
    1. Write the lesson content in engaging, educational Markdown format. Use emojis, clear headings, and bullet points.
-   2. Create a mini-quiz with 3 questions.
+   2. Ensure the tone matches the "${aesthetic}" audience level.
+   3. Create a mini-quiz with 3 questions.
    
    Return ONLY valid JSON:
    {
@@ -112,12 +130,17 @@ export const generateSpeech = async (text: string, voiceName: string = "Puck"): 
   return audioData; // Base64
 };
 
-export const generateExplainerImage = async (topic: string, contentSummary: string): Promise<string> => {
+export const generateExplainerImage = async (topic: string, contentSummary: string, aesthetic: VisualAesthetic = 'general'): Promise<string> => {
   if (!client) throw new Error("API Key not set");
 
-  const prompt = `Create a "Kawaii Educational Art" poster summarizing this topic: ${topic}.
-  Key points: ${contentSummary.slice(0, 500)}...
-  Style: Anime-style educational infographic, vibrant colors, clean layout.`;
+  const basePrompt = aesthetic === 'elementary' ? NEKOMIMI_SCHOOL_SAFE_PROMPT : getPromptForAesthetic(aesthetic);
+
+  const prompt = `${basePrompt}
+  
+  Topic to visualize: ${topic}
+  Content to summarize: ${contentSummary.slice(0, 1000)}
+  
+  Ensure the final image follows all the structural and aesthetic guidelines mentioned above for the ${aesthetic} style.`;
 
   const response = await client.models.generateContent({
     model: "gemini-3-pro-image-preview",
