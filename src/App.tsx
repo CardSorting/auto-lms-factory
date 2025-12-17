@@ -10,7 +10,6 @@ import { CourseOverview } from './components/features/CourseOverview';
 import { AppSidebar } from './components/layout/AppSidebar';
 
 import { ProfileView } from './components/features/ProfileView';
-import { CommunityView } from './components/features/CommunityView';
 
 function App() {
 
@@ -99,9 +98,7 @@ function App() {
           />
         );
 
-      case 'community':
-      case 'leaderboard':
-        return <CommunityView />;
+      case 'catalog':
       case 'my-learning':
         return (
           <Dashboard

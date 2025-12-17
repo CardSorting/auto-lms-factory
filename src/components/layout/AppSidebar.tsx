@@ -3,9 +3,7 @@ import {
     LayoutDashboard,
     Compass,
     BookOpenCheck,
-    Trophy,
     Settings,
-    MessageSquare,
     BrainCircuit,
     LogOut,
     Menu,
@@ -24,8 +22,6 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ activeTab, onTabChange }
         { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, color: 'text-blue-400' },
         { id: 'catalog', label: 'Catalog', icon: Compass, color: 'text-purple-400' },
         { id: 'my-learning', label: 'My Learning', icon: BookOpenCheck, color: 'text-green-400' },
-        { id: 'community', label: 'Community', icon: MessageSquare, color: 'text-orange-400' },
-        { id: 'leaderboard', label: 'Leaderboard', icon: Trophy, color: 'text-yellow-400' },
     ];
 
     return (
