@@ -34,7 +34,7 @@ export const LessonSidebar: React.FC<SidebarProps> = ({
 
                 <div className="flex items-center gap-2 text-brand-400">
                     <BookOpen className="w-4 h-4" />
-                    <span className="font-bold tracking-widest text-[10px] uppercase">Auto LMS Factory</span>
+                    <span className="font-bold tracking-widest text-[10px] uppercase">meowacc</span>
                 </div>
                 {course ? (
                     <div className="space-y-4">

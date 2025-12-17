@@ -41,7 +41,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ activeTab, onTabChange }
                     </div>
                     {isOpen && (
                         <span className="text-sm font-display font-black tracking-tighter text-white uppercase">
-                            AutoLMS
+                            meowacc
                         </span>
                     )}
                 </div>

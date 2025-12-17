@@ -3,7 +3,7 @@ import type { Course } from '../types';
 import { generateCourseOutline, generateLessonContent, generateSpeech, generateExplainerImage } from '../services/geminiService';
 import { mapOutlineToCourse } from '../services/mappers/courseMapper';
 
-const STORAGE_KEY = 'auto_lms_courses';
+const STORAGE_KEY = 'meowacc_courses';
 
 export const useCourseManager = () => {
     const [courses, setCourses] = useState<Course[]>([]);

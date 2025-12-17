@@ -1,6 +1,6 @@
-# 🎓 Auto LMS Factory
+# 🎓 meowacc
 
-**Auto LMS Factory** is an intelligent, AI-powered Learning Management System generator. It leverages Google's Gemini 3 Flash Preview connection to instantly build complete, multi-module educational courses from a simple topic and target audience prompt.
+**meowacc** is an intelligent, AI-powered Learning Management System generator. It leverages Google's Gemini 3 Flash Preview connection to instantly build complete, multi-module educational courses from a simple topic and target audience prompt.
 
 > **Teach anything, to anyone, instantly.**
 
@@ -59,8 +59,8 @@ src/
 
 1.  **Clone the repository**
     ```bash
-    git clone https://github.com/yourusername/auto-lms-factory.git
-    cd auto-lms-factory
+    git clone https://github.com/yourusername/meowacc.git
+    cd meowacc
     ```
 
 2.  **Install Dependencies**

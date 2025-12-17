@@ -11,8 +11,8 @@ export const Navbar: React.FC = () => {
                         <Zap className="w-6 h-6 text-white fill-current" />
                     </div>
                     <div>
-                        <span className="text-xl font-display font-bold text-white tracking-tight">AUTO<span className="text-brand-400">LMS</span></span>
-                        <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none">Factory Edition</div>
+                        <span className="text-xl font-display font-bold text-white tracking-tight">MEOW<span className="text-brand-400">ACC</span></span>
+                        <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest leading-none">Learning Portal</div>
                     </div>
                 </div>
 

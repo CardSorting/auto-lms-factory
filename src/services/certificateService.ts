@@ -62,7 +62,7 @@ export const generateCertificate = (course: Course, userName: string = "Learner"
     doc.setFontSize(16);
     doc.setFont("helvetica", "italic");
     doc.setTextColor(148, 163, 184);
-    doc.text("Auto LMS Factory", width / 2, 520, { align: "center" });
+    doc.text("meowacc", width / 2, 520, { align: "center" });
 
     // 5. Digital Seal (Simple Circle)
     doc.setDrawColor(99, 102, 241);

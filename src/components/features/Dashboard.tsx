@@ -395,7 +395,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <footer className="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5">
                     <div className="flex items-center gap-2">
                         <Zap className="w-5 h-5 text-brand-500 fill-current" />
-                        <span className="text-lg font-display font-bold text-white uppercase tracking-tighter">AutoLMS Factory</span>
+                        <span className="text-lg font-display font-bold text-white uppercase tracking-tighter">meowacc</span>
                     </div>
                     <div className="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-8">
                         <a href="#" className="hover:text-brand-400 transition-colors">Privacy</a>
@@ -404,7 +404,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         <a href="#" className="hover:text-brand-400 transition-colors">API</a>
                     </div>
                     <div className="text-[10px] text-slate-600 font-medium">
-                        © 2025 AutoLMS Factory Inc. All rights reserved.
+                        © 2025 meowacc Inc. All rights reserved.
                     </div>
                 </footer>
             </main>

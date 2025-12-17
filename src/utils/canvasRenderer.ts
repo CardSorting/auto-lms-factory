@@ -60,7 +60,7 @@ export const drawFrame = ({ ctx, lesson, moduleTitle, timeInSeconds, image }: Dr
 
     ctx.font = `400 24px ${FONT_FACE}`;
     ctx.fillStyle = '#64748b'; // slate-500
-    ctx.fillText("Auto LMS Factory Generated Course", CANVAS_SIZE / 2, CANVAS_SIZE - 40);
+    ctx.fillText("meowacc Generated Course", CANVAS_SIZE / 2, CANVAS_SIZE - 40);
 
     // Animated Elements (Simple Pulse)
     const pulse = Math.sin(timeInSeconds * 3) * 0.5 + 0.5; // 0 to 1
